@@ -7,7 +7,7 @@ from app.db.base import Base
 from app.db.models.association import organization_activity
 
 
-class Organizaton(Base):
+class Organization(Base):
     __tablename__ = 'organizations'
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -25,5 +25,5 @@ class Organizaton(Base):
     )
 
     __table_args__ = (
-        Index('ix_org_name', 'name')
+        Index('ix_org_name', 'name'),
     )

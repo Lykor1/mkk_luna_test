@@ -15,7 +15,7 @@ class Building(Base):
     latitude: Mapped[float] = mapped_column(Float)
     longitude: Mapped[float] = mapped_column(Float)
 
-    organizations: Mapped[List['Organizaton']] = relationship(
+    organizations: Mapped[List['Organization']] = relationship(
         back_populates='building',
     )
 

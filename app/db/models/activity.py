@@ -29,5 +29,5 @@ class Activity(Base):
     )
 
     __table_args__ = (
-        Index('ix_activity_parent', 'parent_id')
+        Index('ix_activity_parent', 'parent_id'),
     )
