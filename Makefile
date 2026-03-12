@@ -20,3 +20,7 @@ app-logs:
 .PHONY: app-shell
 app-shell:
 	${EXEC} ${APP_CONTAINER} bash
+
+.PHONY: migrate
+migrate:
+	${EXEC} ${APP_CONTAINER} alembic upgrade head
