@@ -1,6 +1,6 @@
 from typing import Optional, List
 
-from sqlalchemy import String, ForeignKey
+from sqlalchemy import String, ForeignKey, Integer, Index
 from sqlalchemy.orm import mapped_column, Mapped, relationship
 
 from app.db.base import Base
@@ -16,6 +16,7 @@ class Activity(Base):
         ForeignKey('activities.id'),
         nullable=True
     )
+    level: Mapped[int] = mapped_column(Integer, nullable=False)
 
     parent: Mapped['Activity'] = relationship(
         remote_side=[id],
@@ -25,4 +26,8 @@ class Activity(Base):
     organizations: Mapped[List['Organization']] = relationship(
         secondary=organization_activity,
         back_populates='activities',
+    )
+
+    __table_args__ = (
+        Index('ix_activity_parent', 'parent_id')
     )

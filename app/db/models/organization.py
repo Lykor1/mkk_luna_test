@@ -1,6 +1,6 @@
 from typing import List
 
-from sqlalchemy import String, ForeignKey
+from sqlalchemy import String, ForeignKey, Index
 from sqlalchemy.orm import mapped_column, Mapped, relationship
 
 from app.db.base import Base
@@ -22,4 +22,8 @@ class Organizaton(Base):
     activities: Mapped[List['Activity']] = relationship(
         secondary=organization_activity,
         back_populates='organizations',
+    )
+
+    __table_args__ = (
+        Index('ix_org_name', 'name')
     )

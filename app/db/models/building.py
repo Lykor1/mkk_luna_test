@@ -1,6 +1,6 @@
 from typing import List
 
-from sqlalchemy import String, Float
+from sqlalchemy import String, Float, Index
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -17,4 +17,8 @@ class Building(Base):
 
     organizations: Mapped[List['Organizaton']] = relationship(
         back_populates='building',
+    )
+
+    __table_args__ = (
+        Index('ix_building_coordinates', 'latitude', 'longitude'),
     )
