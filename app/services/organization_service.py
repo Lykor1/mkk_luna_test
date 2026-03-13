@@ -13,9 +13,24 @@ class OrganizationService:
         self.organization_repository = organization_repository
         self.building_repository = building_repository
 
-    async def get_organizations_by_building(self, building_id: int) -> List[Organization]:
+    async def get_organizations_by_building(
+            self,
+            building_id: int,
+            limit: int,
+            offset: int,
+    ) -> List[Organization]:
         building = self.building_repository.get_by_id(building_id)
         if not building:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f'Здание с ID={building_id} не найдено')
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f'Здание с ID={building_id} не найдено'
+            )
 
-        return await self.organization_repository.get_by_building(building_id)
+        organizations, total = await self.organization_repository.get_by_building(building_id, limit, offset)
+
+        return {
+            'total': total,
+            'limit': limit,
+            'offset': offset,
+            'items': organizations,
+        }
