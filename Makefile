@@ -24,3 +24,7 @@ app-shell:
 .PHONY: migrate
 migrate:
 	${EXEC} ${APP_CONTAINER} alembic upgrade head
+
+.PHONY: seed-data
+seed-data:
+	${EXEC} ${APP_CONTAINER} python -m app.scripts.seed_data
