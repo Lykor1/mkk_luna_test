@@ -1,14 +1,20 @@
 import pytest
 from fastapi import status
 
-from app.core.config import settings
-
 
 @pytest.mark.asyncio
-async def test_get_building_organizations_success(client, building, organization, phone, activity):
+@pytest.mark.api
+async def test_get_building_organizations_success(
+        client,
+        building,
+        organization,
+        phone,
+        activity,
+        headers
+):
     response = await client.get(
         f'/buildings/{building.id}/organizations?limit=10&offset=0',
-        headers={'X-API-Key': settings.API_KEY},
+        headers=headers,
     )
 
     assert response.status_code == status.HTTP_200_OK
@@ -21,10 +27,11 @@ async def test_get_building_organizations_success(client, building, organization
 
 
 @pytest.mark.asyncio
-async def test_get_building_organizations_not_found(client):
+@pytest.mark.api
+async def test_get_building_organizations_not_found(client, headers):
     response = await client.get(
         '/buildings/999/organizations',
-        headers={'X-API-Key': settings.API_KEY}
+        headers=headers
     )
 
     assert response.status_code == status.HTTP_404_NOT_FOUND
@@ -32,11 +39,11 @@ async def test_get_building_organizations_not_found(client):
 
 
 @pytest.mark.asyncio
-async def test_get_building_organizations_empty(client, building):
-    # Здание есть, организаций нет
+@pytest.mark.api
+async def test_get_building_organizations_empty(client, building, headers):
     response = await client.get(
         f'/buildings/{building.id}/organizations',
-        headers={'X-API-Key': settings.API_KEY}
+        headers=headers
     )
 
     assert response.status_code == status.HTTP_200_OK

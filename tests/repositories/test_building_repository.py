@@ -4,6 +4,7 @@ from app.repositories.building_repository import BuildingRepository
 
 
 @pytest.mark.asyncio
+@pytest.mark.repository
 async def test_get_building_by_id(db_session, building):
     repository = BuildingRepository(db_session)
     result = await repository.get_by_id(building.id)
@@ -14,6 +15,7 @@ async def test_get_building_by_id(db_session, building):
 
 
 @pytest.mark.asyncio
+@pytest.mark.repository
 async def test_get_building_by_id_not_found(db_session):
     repository = BuildingRepository(db_session)
     result = await repository.get_by_id(999)

@@ -5,12 +5,13 @@ from app.repositories.organization_repository import OrganizationRepository
 
 
 @pytest.mark.asyncio
+@pytest.mark.repository
 async def test_get_organizations_by_building(
         db_session,
         building,
         organization,
         phone,
-        activity,
+        activity_with_organization,
 ):
     repository = OrganizationRepository(db_session)
     organizations, total = await repository.get_by_building(
@@ -30,6 +31,7 @@ async def test_get_organizations_by_building(
 
 
 @pytest.mark.asyncio
+@pytest.mark.repository
 async def test_get_organizations_pagination(db_session, building):
     orgs = [
         Organization(name=f'Организация {i}', building_id=building.id)

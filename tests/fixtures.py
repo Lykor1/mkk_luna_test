@@ -1,8 +1,11 @@
 import pytest_asyncio
 
-from app.db.models import Building, Organization, Phone, Activity
+from app.core.config import settings
+from app.db.models import Building, Organization, Phone, Activity, organization_activity
+from app.repositories.activity_repository import ActivityRepository
 from app.repositories.building_repository import BuildingRepository
 from app.repositories.organization_repository import OrganizationRepository
+from app.services.activity_service import ActivityService
 from app.services.organization_service import OrganizationService
 
 
@@ -43,15 +46,28 @@ async def phone(db_session, organization):
 
 
 @pytest_asyncio.fixture
-async def activity(db_session, organization):
+async def activity(db_session):
     activity = Activity(
         name='Test activity',
         level=0,
-        organizations=[organization]
     )
     db_session.add(activity)
-
     await db_session.commit()
+    await db_session.refresh(activity)
+    return activity
+
+
+@pytest_asyncio.fixture
+async def activity_with_organization(db_session, activity, organization):
+    await db_session.execute(
+        organization_activity.insert().values(
+            organization_id=organization.id,
+            activity_id=activity.id
+        )
+    )
+    await db_session.commit()
+
+    await db_session.refresh(activity, attribute_names=['organizations'])
     return activity
 
 
@@ -61,3 +77,15 @@ async def organization_service(db_session):
         organization_repository=OrganizationRepository(db_session),
         building_repository=BuildingRepository(db_session),
     )
+
+
+@pytest_asyncio.fixture
+async def activity_service(db_session):
+    return ActivityService(
+        activity_repository=ActivityRepository(db_session),
+    )
+
+
+@pytest_asyncio.fixture
+async def headers():
+    return {'X-API-Key': settings.API_KEY}

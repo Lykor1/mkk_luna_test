@@ -3,6 +3,7 @@ EXEC = docker exec -it
 LOGS = docker logs
 ENV = --env-file .env
 FILE = docker/docker-compose.yml
+TEST_FILE = docker/docker-compose.test.yml
 APP_CONTAINER = fastapi_app
 
 .PHONY: app
@@ -31,12 +32,42 @@ seed-data:
 
 .PHONY: test-up
 test-up:
-	docker compose -f docker/docker-compose.test.yml --env-file .env up -d
+	${DC} -f ${TEST_FILE} ${ENV} up -d
 
 .PHONY: test
 test:
+	pytest
+
+.PHONY: test-verbose
+test-verbose:
 	pytest -v
+
+.PHONY: test-service
+test-service:
+	pytest -m service -v
+
+.PHONY: test-repository
+test-repository:
+	pytest -m repository -v
+
+.PHONY: test-api
+test-api:
+	pytest -m api -v
+
+.PHONY: test-verbose-s
+test-verbose-s:
+	pytest -v -s
 
 .PHONY: test-down
 test-down:
-	docker compose -f docker/docker-compose.test.yml down -v
+	${DC} -f ${TEST_FILE} down -v
+
+.PHONY: all
+all:
+	${MAKE} app
+	${MAKE} test-up
+
+.PHONY: all-down
+all-down:
+	${MAKE} app-down
+	${MAKE} test-down
