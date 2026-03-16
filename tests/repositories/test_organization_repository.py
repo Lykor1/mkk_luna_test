@@ -1,0 +1,51 @@
+import pytest
+
+from app.db.models import Organization
+from app.repositories.organization_repository import OrganizationRepository
+
+
+@pytest.mark.asyncio
+async def test_get_organizations_by_building(
+        db_session,
+        building,
+        organization,
+        phone,
+        activity,
+):
+    repository = OrganizationRepository(db_session)
+    organizations, total = await repository.get_by_building(
+        building_id=building.id,
+        limit=10,
+        offset=0,
+    )
+
+    assert total == 1
+    assert len(organizations) == 1
+
+    org = organizations[0]
+
+    assert org.id == organization.id
+    assert len(org.phones) == 1
+    assert len(org.activities) == 1
+
+
+@pytest.mark.asyncio
+async def test_get_organizations_pagination(db_session, building):
+    orgs = [
+        Organization(name=f'Организация {i}', building_id=building.id)
+        for i in range(5)
+    ]
+
+    db_session.add_all(orgs)
+    await db_session.commit()
+
+    repository = OrganizationRepository(db_session)
+
+    organizations, total = await repository.get_by_building(
+        building_id=building.id,
+        limit=2,
+        offset=1,
+    )
+
+    assert total == 5
+    assert len(organizations) == 2

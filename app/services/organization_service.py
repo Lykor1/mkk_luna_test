@@ -1,8 +1,7 @@
-from typing import List
+from typing import Dict, Any
 
 from fastapi import HTTPException, status
 
-from app.db.models import Organization
 from app.repositories.building_repository import BuildingRepository
 from app.repositories.organization_repository import OrganizationRepository
 
@@ -18,7 +17,7 @@ class OrganizationService:
             building_id: int,
             limit: int,
             offset: int,
-    ) -> List[Organization]:
+    ) -> Dict[str, Any]:
         building = await self.building_repository.get_by_id(building_id)
         if not building:
             raise HTTPException(
