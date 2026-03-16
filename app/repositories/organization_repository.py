@@ -36,3 +36,15 @@ class OrganizationRepository:
         total = total_result.scalar_one()
 
         return organizations, total
+
+    async def get_by_id(self, organization_id: int) -> Organization | None:
+        stmt = (
+            select(Organization)
+            .where(Organization.id == organization_id)
+            .options(
+                selectinload(Organization.phones),
+                selectinload(Organization.activities),
+                selectinload(Organization.building))
+        )
+        result = await self.session.execute(stmt)
+        return result.scalar_one_or_none()
