@@ -19,7 +19,7 @@ class OrganizationService:
             limit: int,
             offset: int,
     ) -> List[Organization]:
-        building = self.building_repository.get_by_id(building_id)
+        building = await self.building_repository.get_by_id(building_id)
         if not building:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,

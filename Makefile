@@ -28,3 +28,15 @@ migrate:
 .PHONY: seed-data
 seed-data:
 	${EXEC} ${APP_CONTAINER} python -m app.scripts.seed_data
+
+.PHONY: test-up
+test-up:
+	docker compose -f docker/docker-compose.test.yml --env-file .env up -d
+
+.PHONY: test
+test:
+	pytest -v
+
+.PHONY: test-down
+test-down:
+	docker compose -f docker/docker-compose.test.yml down -v

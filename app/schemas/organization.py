@@ -1,6 +1,6 @@
 from typing import List
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from app.schemas.activity import ActivityBase
 from app.schemas.phone import PhoneBase
@@ -13,5 +13,4 @@ class OrganizationResponse(BaseModel):
     phones: List[PhoneBase]
     activities: List[ActivityBase]
 
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
