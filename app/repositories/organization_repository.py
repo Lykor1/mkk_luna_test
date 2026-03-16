@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Tuple
 
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -17,7 +17,7 @@ class OrganizationRepository:
             building_id: int,
             limit: int,
             offset: int
-    ) -> List[Organization]:
+    ) -> Tuple[List[Organization]]:
         stmt = (
             select(Organization)
             .where(Organization.building_id == building_id)

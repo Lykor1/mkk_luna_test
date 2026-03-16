@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api.routers import buildings
+from app.api.routers import buildings, activities
 
 app = FastAPI(
     title="MKK Luna",
@@ -9,3 +9,4 @@ app = FastAPI(
 )
 
 app.include_router(buildings.router)
+app.include_router(activities.router)

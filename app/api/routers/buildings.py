@@ -28,7 +28,7 @@ async def get_building_organizations(
         offset: Annotated[int, Query(ge=0)] = 0,
         service: OrganizationService = Depends(get_organization_service),
         api_key: str = Depends(get_api_key)
-):
+)->PaginatedResponse[OrganizationResponse]:
     return await service.get_organizations_by_building(
         building_id=building_id,
         limit=limit,
