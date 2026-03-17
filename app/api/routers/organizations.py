@@ -19,7 +19,7 @@ router = APIRouter(
     '/search',
     response_model=PaginatedResponse[OrganizationResponse],
     summary='Получить список организаций по названию',
-    description='Возвращает список организаций с совпадением поискового слова в названии или пустой список'
+    description='Возвращает список организаций с совпадением поискового слова в названии или HTTP_404'
 )
 async def search_organizations(
         query: Annotated[str, Query(min_length=1)],

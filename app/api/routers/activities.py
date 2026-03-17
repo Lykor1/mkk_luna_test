@@ -19,7 +19,7 @@ router = APIRouter(
     '/{activity_id}/organizations',
     response_model=PaginatedResponse[OrganizationResponse],
     summary='Получить список организаций с определённым видом деятельности',
-    description='Возвращает список организаций по указанному виду деятельности или пустой список'
+    description='Возвращает список организаций по указанному виду деятельности или HTTP_404'
 )
 async def get_activity_organizations(
         activity_id: int,

@@ -22,7 +22,7 @@ router = APIRouter(
     '/geo',
     response_model=PaginatedResponse[BuildingWithOrganizationsResponse],
     summary='Получить список зданий и организаций в них',
-    description='Возвращает список зданий и организаций в них в указанном радиусе или области или пустой список'
+    description='Возвращает список зданий и организаций в них в указанном радиусе или области или HTTP_404'
 )
 async def get_buildings_geo(
         params: Annotated[GetBuildingsGeoParams, Depends()],
@@ -65,7 +65,7 @@ async def get_buildings_geo(
     response_model=PaginatedResponse[OrganizationResponse],
     status_code=status.HTTP_200_OK,
     summary='Получить список организаций в здании',
-    description='Возвращает список организаций в здании по ID здания или пустой список'
+    description='Возвращает список организаций в здании по ID здания или HTTP_404'
 )
 async def get_building_organizations(
         building_id: int,
