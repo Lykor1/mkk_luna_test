@@ -6,6 +6,7 @@ from app.repositories.activity_repository import ActivityRepository
 from app.repositories.building_repository import BuildingRepository
 from app.repositories.organization_repository import OrganizationRepository
 from app.services.activity_service import ActivityService
+from app.services.building_service import BuildingService
 from app.services.organization_service import OrganizationService
 
 
@@ -89,3 +90,10 @@ async def activity_service(db_session):
 @pytest_asyncio.fixture
 async def headers():
     return {'X-API-Key': settings.API_KEY}
+
+
+@pytest_asyncio.fixture
+def building_service(db_session):
+    return BuildingService(
+        building_repository=BuildingRepository(db_session),
+    )

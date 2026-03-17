@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, Query, HTTPException, status
 from app.api.dependencies import get_organization_service, get_building_service
 from app.core.security import get_api_key
 from app.exceptions import BuildingNotFoundException, BuildingNotGeoDataException, BuildingByRadiusNotFound, \
-    BuildingByBoxNotFound
+    BuildingByBoxNotFound, TwoFiltersException
 from app.schemas.building import BuildingWithOrganizationsResponse, GetBuildingsGeoParams
 from app.schemas.organization import OrganizationResponse
 from app.schemas.pagination import PaginatedResponse
@@ -42,6 +42,11 @@ async def get_buildings_geo(
             max_lon=params.max_lon,
             limit=limit,
             offset=offset,
+        )
+    except TwoFiltersException as ex:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=ex.message,
         )
     except BuildingNotGeoDataException as ex:
         raise HTTPException(

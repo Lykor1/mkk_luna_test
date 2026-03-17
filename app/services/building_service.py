@@ -22,6 +22,9 @@ class BuildingService:
             limit: int,
             offset: int,
     ) -> Dict[str, Any]:
+        if None not in (lat, lon, radius, min_lat, max_lat, min_lon, max_lon):
+            raise TwoFiltersException()
+
         if None not in (lat, lon, radius):
             buildings, total = await self.building_repository.get_by_radius(
                 lat,
@@ -46,9 +49,6 @@ class BuildingService:
 
             if not buildings:
                 raise BuildingByBoxNotFound(min_lat, max_lat, min_lon, max_lon)
-
-        elif None not in (lat, lon, radius, min_lat, max_lat, min_lon, max_lon):
-            raise TwoFiltersException()
 
         else:
             raise BuildingNotGeoDataException(lat, lon, radius, min_lat, max_lat, min_lon, max_lon)
