@@ -1,6 +1,8 @@
 import pytest
 from fastapi import HTTPException
 
+from app.exceptions import BuildingNotFoundException, OrganizationNotFoundException
+
 
 @pytest.mark.asyncio
 @pytest.mark.service
@@ -21,15 +23,14 @@ async def test_get_organizations_by_building_success(db_session, organization_se
 @pytest.mark.asyncio
 @pytest.mark.service
 async def test_get_organizations_by_building_not_found(organization_service):
-    with pytest.raises(HTTPException) as exc_info:
+    with pytest.raises(BuildingNotFoundException) as ex:
         await organization_service.get_organizations_by_building(
             building_id=999,
             limit=10,
             offset=0,
         )
 
-    assert exc_info.value.status_code == 404
-    assert 'не найдено' in exc_info.value.detail.lower()
+    assert 'не найдено' in ex.value.message
 
 
 @pytest.mark.asyncio
@@ -62,8 +63,7 @@ async def test_get_organization_by_id_success(
 @pytest.mark.asyncio
 @pytest.mark.service
 async def test_get_organization_by_id_not_found(organization_service):
-    with pytest.raises(HTTPException) as e:
+    with pytest.raises(OrganizationNotFoundException) as ex:
         await organization_service.get_by_id(999)
 
-    assert e.value.status_code == 404
-    assert 'не найдено' in e.value.detail.lower()
+    assert 'не найдена' in ex.value.message

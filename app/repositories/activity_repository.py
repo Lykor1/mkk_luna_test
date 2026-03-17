@@ -24,23 +24,6 @@ class ActivityRepository:
             limit: int,
             offset: int,
     ) -> Tuple[List[Organization], int]:
-        # cte_query = text(f"""
-        #             WITH RECURSIVE activity_tree AS (
-        #                 SELECT id, name, parent_id, level
-        #                 FROM activities
-        #                 WHERE id = :activity_id
-        #                 UNION ALL
-        #                 SELECT a.id, a.name, a.parent_id, a.level
-        #                 FROM activities a
-        #                 JOIN activity_tree at ON a.parent_id = at.id
-        #                 WHERE a.level <= 3
-        #             )
-        #             SELECT id FROM activity_tree
-        #         """)
-
-        # result = await self.session.execute(cte_query, {'activity_id': activity_id})
-        # activity_ids = [row[0] for row in result.fetchall()]
-
         activity_cte = (
             select(Activity)
             .where(Activity.id == activity_id)

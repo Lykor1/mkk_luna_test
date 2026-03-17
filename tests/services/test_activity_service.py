@@ -1,6 +1,8 @@
 import pytest
 from fastapi import HTTPException
 
+from app.exceptions import ActivityNotFoundException
+
 
 @pytest.mark.asyncio
 @pytest.mark.service
@@ -26,15 +28,14 @@ async def test_get_organizations_by_activity_success(
 @pytest.mark.asyncio
 @pytest.mark.service
 async def test_get_organizations_by_activity_not_found(activity_service):
-    with pytest.raises(HTTPException) as exc_info:
+    with pytest.raises(ActivityNotFoundException) as ex:
         await activity_service.get_organizations_by_activity(
             activity_id=999,
             limit=10,
             offset=0,
         )
 
-    assert exc_info.value.status_code == 404
-    assert 'не найдена' in exc_info.value.detail.lower()
+    assert 'не найдена' in ex.value.message
 
 
 @pytest.mark.asyncio

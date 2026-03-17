@@ -35,4 +35,4 @@ async def test_get_organization_by_id_not_found(client, headers):
     )
 
     assert response.status_code == status.HTTP_404_NOT_FOUND
-    assert 'не найдено' in response.json()['detail'].lower()
+    assert 'не найдена' in response.json()['detail'].lower()

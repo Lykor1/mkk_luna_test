@@ -1,8 +1,7 @@
 from typing import Dict, Any
 
-from fastapi import HTTPException, status
-
 from app.db.models import Organization
+from app.exceptions import BuildingNotFoundException, OrganizationNotFoundException
 from app.repositories.building_repository import BuildingRepository
 from app.repositories.organization_repository import OrganizationRepository
 
@@ -21,10 +20,7 @@ class OrganizationService:
     ) -> Dict[str, Any]:
         building = await self.building_repository.get_by_id(building_id)
         if not building:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail=f'Здание с ID={building_id} не найдено'
-            )
+            raise BuildingNotFoundException(id=building_id)
 
         organizations, total = await self.organization_repository.get_by_building(building_id, limit, offset)
 
@@ -38,9 +34,6 @@ class OrganizationService:
     async def get_by_id(self, organization_id: int)->Organization:
         organization = await self.organization_repository.get_by_id(organization_id)
         if not organization:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail=f'Организации с таким ID={organization_id} не найдено'
-            )
+            raise OrganizationNotFoundException(id=organization_id)
 
         return organization

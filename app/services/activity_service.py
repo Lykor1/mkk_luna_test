@@ -1,7 +1,6 @@
 from typing import Dict, Any
 
-from fastapi import HTTPException, status
-
+from app.exceptions import ActivityNotFoundException
 from app.repositories.activity_repository import ActivityRepository
 
 
@@ -19,10 +18,7 @@ class ActivityService:
         activity = await self.activity_repository.get_activity_by_id(activity_id)
 
         if not activity:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail=f'Деятельность с ID={activity_id} не найдена'
-            )
+            raise ActivityNotFoundException(id=activity_id)
 
         organizations, total = await self.activity_repository.get_organizations_by_activity(activity_id, limit, offset)
 
