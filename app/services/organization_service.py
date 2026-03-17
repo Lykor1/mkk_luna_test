@@ -1,7 +1,7 @@
 from typing import Dict, Any
 
 from app.db.models import Organization
-from app.exceptions import BuildingNotFoundException, OrganizationNotFoundException
+from app.exceptions import BuildingNotFoundException, OrganizationNotFoundException, OrganizationByNameNotFoundException
 from app.repositories.building_repository import BuildingRepository
 from app.repositories.organization_repository import OrganizationRepository
 
@@ -31,9 +31,26 @@ class OrganizationService:
             'items': organizations,
         }
 
-    async def get_by_id(self, organization_id: int)->Organization:
+    async def get_by_id(self, organization_id: int) -> Organization:
         organization = await self.organization_repository.get_by_id(organization_id)
         if not organization:
             raise OrganizationNotFoundException(id=organization_id)
 
         return organization
+
+    async def search_organizations(
+            self,
+            query: str,
+            limit: int,
+            offset: int
+    ) -> Dict[str, Any]:
+        organizations, total = await self.organization_repository.search_by_name(query, limit, offset)
+        if not organizations:
+            raise OrganizationByNameNotFoundException(name=query)
+
+        return {
+            'total': total,
+            'limit': limit,
+            'offset': offset,
+            'items': organizations,
+        }

@@ -48,3 +48,28 @@ class OrganizationRepository:
         )
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
+
+    async def search_by_name(
+            self,
+            query: str,
+            limit: int,
+            offset: int
+    ) -> Tuple[List[Organization]]:
+        stmt = (
+            select(Organization)
+            .where(Organization.name.ilike(f'%{query}%'))
+            .options(
+                selectinload(Organization.phones),
+                selectinload(Organization.activities),
+            )
+            .limit(limit)
+            .offset(offset)
+        )
+        result = await self.session.execute(stmt)
+        organizations = result.scalars().all()
+
+        count_stmt = select(func.count()).where(Organization.name.ilike(f'%{query}%'))
+        total_result = await self.session.execute(count_stmt)
+        total = total_result.scalar_one()
+
+        return organizations, total

@@ -25,6 +25,15 @@ class OrganizationNotFoundException(AppException):
 
 
 @dataclass(eq=False)
+class OrganizationByNameNotFoundException(AppException):
+    name: str
+
+    @property
+    def message(self):
+        return f'Организация по имени "{self.name}" не найдена'
+
+
+@dataclass(eq=False)
 class ActivityNotFoundException(AppException):
     id: int
 
